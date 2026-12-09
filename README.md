@@ -1,10 +1,15 @@
 # MadaBudget — Projet 01 de MadaKit
 
-**Version 1.4 : tendances multi-mois et indicateurs statistiques**
+**Version 1.5 : prévision budgétaire indicative**
 
 MadaBudget est une application web légère pour suivre les revenus et dépenses en ariary et définir des limites mensuelles par catégorie. Elle fonctionne localement, sans compte, serveur distant ou bibliothèque externe à l'exécution.
 
-## Nouveautés V1.4
+## Nouveautés V1.5
+- **Prévision du mois suivant** : estimation à partir des trois derniers mois, avec moyenne mobile et tendance linéaire amortie.
+- **Transparence** : affichage des trois valeurs historiques, de la moyenne, de la direction de tendance et de l’étendue observée.
+- **Prudence** : estimation indicative, sensible à l’historique disponible et non garantie.
+
+## Fonctionnalités V1.4 conservées
 - **Tendances sur six mois** : évolution chronologique des dépenses, revenus et soldes, y compris les mois sans transaction.
 - **Indicateurs de période** : dépenses moyennes mensuelles, taux d’épargne cumulé et variation des dépenses entre le premier et le dernier mois.
 - **Période dynamique** : le mois de fin suit le mois choisi dans l’analyse mensuelle.
@@ -64,7 +69,7 @@ Le JSON comprend `schemaVersion`, `exportedAt`, `transactions` et `budgets`. Il 
 Le format attendu utilise les colonnes `date`, `description`, `type`, `categorie`, `montant_Ar`. Le type doit être `income` ou `expense`, la date au format `AAAA-MM-JJ` et le montant un entier strictement positif.
 
 ## Tests
-Les tests automatisés couvrent les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets et les calculs multi-mois (mois vides, taux d’épargne, variation et paramètres invalides).
+Les tests automatisés couvrent les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets, les calculs multi-mois et la prévision (mois vides, tendance haussière, série stable et paramètres invalides).
 
 ```bash
 npm test
@@ -91,7 +96,7 @@ madabudget/
 ├── LICENSE
 ├── src/{app.js,domain.js,styles.css}
 ├── tests/domain.test.js
-└── docs/{guide-v1.1.pdf,guide-v1.2.pdf,guide-v1.3.pdf,guide-v1.4.pdf,DECISIONS.md}
+└── docs/{guide-v1.1.pdf,guide-v1.2.pdf,guide-v1.3.pdf,guide-v1.4.pdf,guide-v1.5.pdf,DECISIONS.md}
 ```
 
 ## Architecture et limites
@@ -119,6 +124,7 @@ MIT — voir `LICENSE`.
 
 ## Feuille de route
 - V1.4 : tendances multi-mois et indicateurs d’évolution (livrée).
+- V1.5 : prévision budgétaire indicative à partir des trois derniers mois (livrée).
 - V2.0 : PWA installable avec cache hors ligne et stratégie de mise à jour.
 - Plus tard : synchronisation facultative après conception de la sécurité et du modèle de confidentialité.
 

@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 1.5.0 — 2026-12-03
+- Ajout d’une prévision indicative des dépenses du mois suivant.
+- Combinaison d’une moyenne mobile sur trois mois et d’une tendance linéaire amortie.
+- Affichage des données historiques, de la moyenne et de la tendance utilisée.
+- Tests des tendances haussières, constantes, des mois sans dépense et des paramètres invalides.
+
+# Journal des modifications
+
 ## 1.4.0 — 2026-12-03
 - Ajout d’une analyse glissante sur six mois, synchronisée avec le mois de référence choisi.
 - Ajout des revenus, dépenses et soldes par mois, y compris les mois sans opération.

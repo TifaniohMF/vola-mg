@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
-<div><p class="eyebrow">MadaKit · Projet 01 · Version 1.4</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
+<div><p class="eyebrow">MadaKit · Projet 01 · Version 1.5</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
 <span class="privacy">Données sur cet appareil</span></div></header>
 <main class="wrap">
 <section class="summary" aria-label="Résumé global">
@@ -68,6 +68,17 @@
 <article class="metric"><span>Dépenses cumulées</span><strong id="period-total-expenses">0 Ar</strong></article>
 <article class="metric"><span>Solde cumulé</span><strong id="period-total-balance">0 Ar</strong></article>
 </div>
+</section>
+<section class="panel" aria-labelledby="forecast-title">
+<div class="section-heading"><div><p class="eyebrow">Anticiper sans surpromettre</p><h2 id="forecast-title">Prévision du mois suivant</h2></div></div>
+<p class="intro">Estimation indicative calculée à partir des trois derniers mois enregistrés : moyenne mobile et tendance linéaire combinées. Ce n'est pas une garantie ni un conseil financier.</p>
+<div class="summary analysis-summary period-summary">
+<article class="metric"><span>Dépenses estimées pour <strong id="forecast-month">—</strong></span><strong id="forecast-estimate">0 Ar</strong></article>
+<article class="metric"><span>Moyenne des trois mois</span><strong id="forecast-average">0 Ar</strong></article>
+</div>
+<div class="comparison" id="forecast-trend" role="status">Tendance récente.</div>
+<p class="intro" id="forecast-range">Fourchette historique observée.</p>
+<h3>Données utilisées</h3><ul id="forecast-history" class="forecast-history"></ul>
 </section>
 <section class="panel">
 <div class="section-heading list-heading"><div><p class="eyebrow">Historique</p><h2>Mes transactions</h2></div><button id="export" class="secondary" type="button">Exporter CSV</button></div>

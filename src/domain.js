@@ -144,3 +144,47 @@ export function summarizePeriod(endMonth, transactions, count = 6) {
     expenseChange
   };
 }
+
+
+// Prévision indicative du mois suivant : moyenne mobile et tendance linéaire
+// sur les trois derniers mois. Les mois sans dépense comptent comme zéro.
+export function forecastNextMonth(endMonth, transactions, windowSize = 3) {
+  if (typeof endMonth !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(endMonth)) {
+    throw new Error("Le mois de référence est invalide.");
+  }
+  if (!Number.isInteger(windowSize) || windowSize < 2 || windowSize > 12) {
+    throw new Error("La fenêtre doit contenir entre 2 et 12 mois.");
+  }
+  const [year, month] = endMonth.split("-").map(Number);
+  const endIndex = year * 12 + month - 1;
+  const history = Array.from({ length: windowSize }, (_, index) => {
+    const absolute = endIndex - windowSize + 1 + index;
+    const y = Math.floor(absolute / 12);
+    const m = absolute % 12 + 1;
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    return { month: key, expenses: summarizeMonth(key, transactions).expenses };
+  });
+  const total = history.reduce((sum, item) => sum + item.expenses, 0);
+  const average = total / windowSize;
+  const meanX = (windowSize - 1) / 2;
+  const meanY = average;
+  let numerator = 0, denominator = 0;
+  history.forEach((item, index) => {
+    numerator += (index - meanX) * (item.expenses - meanY);
+    denominator += (index - meanX) ** 2;
+  });
+  const slope = denominator === 0 ? 0 : numerator / denominator;
+  const trendProjection = Math.max(0, history.at(-1).expenses + slope);
+  const estimate = Math.round((average + trendProjection) / 2);
+  const [endYear, endMonthNumber] = endMonth.split("-").map(Number);
+  const nextDate = new Date(Date.UTC(endYear, endMonthNumber, 1));
+  const nextMonth = `${nextDate.getUTCFullYear()}-${String(nextDate.getUTCMonth() + 1).padStart(2, "0")}`;
+  return {
+    referenceMonth: endMonth, nextMonth, history, average: Math.round(average),
+    trendProjection: Math.round(trendProjection), estimate,
+    observedMin: Math.min(...history.map(item => item.expenses)),
+    observedMax: Math.max(...history.map(item => item.expenses)),
+    direction: slope > 0 ? "hausse" : slope < 0 ? "baisse" : "stable",
+    slopePerMonth: Math.round(slope)
+  };
+}

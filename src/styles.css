@@ -55,3 +55,7 @@ button:hover{filter:brightness(.94)}.secondary{background:#e8f2e9;color:#14532d}
 
 /* V1.4 : tendances multi-mois */
 .period-chart{list-style:none;padding:0;margin:10px 0}.period-row{padding:12px 0;border-bottom:1px solid #edf1ed}.period-row:last-child{border-bottom:0}.period-meta{display:block;color:#718076;font-size:.76rem;margin-top:6px}.period-summary{margin:12px 0}.period-summary .metric{padding:12px;background:#f8faf8;box-shadow:none}.period-summary .metric strong{font-size:1.05rem}.period-chart .category-fill{background:#176534}
+
+
+/* V1.5 : prévision budgétaire prudente */
+.forecast-history{list-style:none;padding:0;margin:8px 0}.forecast-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1ed}.forecast-row:last-child{border-bottom:0}

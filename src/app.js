@@ -1,4 +1,4 @@
-import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod } from "./domain.js";
+import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod, forecastNextMonth } from "./domain.js";
 
 const TRANSACTION_KEY = "madabudget.transactions.v1";
 const BUDGET_KEY = "madabudget.budgets.v1";
@@ -164,7 +164,24 @@ function renderPeriodAnalysis() {
   document.querySelector("#period-total-balance").textContent = formatMoney(period.balance);
 }
 
-function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); }
+function renderForecast() {
+  const month = analysisMonthInput.value || localMonthString();
+  const forecast = forecastNextMonth(month, transactions, 3);
+  document.querySelector("#forecast-month").textContent = forecast.nextMonth;
+  document.querySelector("#forecast-estimate").textContent = formatMoney(forecast.estimate);
+  document.querySelector("#forecast-average").textContent = formatMoney(forecast.average);
+  document.querySelector("#forecast-trend").textContent = `Tendance récente : ${forecast.direction} (environ ${formatMoney(Math.abs(forecast.slopePerMonth))} par mois).`;
+  document.querySelector("#forecast-range").textContent = `Les dépenses observées sur les trois mois vont de ${formatMoney(forecast.observedMin)} à ${formatMoney(forecast.observedMax)}.`;
+  const list = document.querySelector("#forecast-history");
+  list.replaceChildren();
+  for (const item of forecast.history) {
+    const li = el("li", "forecast-row");
+    li.append(el("strong", "budget-category", item.month), el("span", "category-amount", formatMoney(item.expenses)));
+    list.append(li);
+  }
+}
+
+function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); renderForecast(); }
 
 transactionForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -215,7 +232,7 @@ budgetForm.addEventListener("submit", event => {
 });
 
 budgetMonthInput.addEventListener("change", renderBudgets);
-analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); });
+analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); renderForecast(); });
 filter.addEventListener("change", renderTransactions);
 
 document.querySelector("#export").addEventListener("click", () => {

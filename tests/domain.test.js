@@ -75,3 +75,32 @@ test("refuse une période ou un mois de référence invalide", () => {
   assert.throws(() => summarizePeriod("2026-13", []), /mois/);
   assert.throws(() => summarizePeriod("2026-12", [], 25), /entre 1 et 24/);
 });
+
+
+import { forecastNextMonth } from "../src/domain.js";
+test("prévoit le mois suivant avec moyenne et tendance sur trois mois", () => {
+  const data = [
+    tx({id:"a",date:"2026-10-02",amount:10000}),
+    tx({id:"b",date:"2026-11-02",amount:20000}),
+    tx({id:"c",date:"2026-12-02",amount:30000})
+  ];
+  const result = forecastNextMonth("2026-12", data);
+  assert.equal(result.nextMonth, "2027-01");
+  assert.equal(result.average, 20000);
+  assert.equal(result.trendProjection, 40000);
+  assert.equal(result.estimate, 30000);
+  assert.equal(result.direction, "hausse");
+});
+test("inclut les mois sans dépenses comme des zéros dans la prévision", () => {
+  const result = forecastNextMonth("2026-12", [tx({date:"2026-12-02",amount:9000})]);
+  assert.deepEqual(result.history.map(item => item.expenses), [0,0,9000]);
+  assert.equal(result.nextMonth, "2027-01");
+});
+test("gère une série constante et refuse les paramètres invalides", () => {
+  const data = ["2026-10","2026-11","2026-12"].map((date,index)=>tx({id:String(index),date:`${date}-02`,amount:5000}));
+  const result = forecastNextMonth("2026-12", data);
+  assert.equal(result.direction, "stable");
+  assert.equal(result.estimate, 5000);
+  assert.throws(() => forecastNextMonth("2026-13", []), /mois/);
+  assert.throws(() => forecastNextMonth("2026-12", [], 1), /entre 2 et 12/);
+});
