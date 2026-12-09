@@ -1,10 +1,15 @@
 # MadaBudget — Projet 01 de MadaKit
 
-**Version 1.3 : import CSV et sauvegarde/restauration JSON**
+**Version 1.4 : tendances multi-mois et indicateurs statistiques**
 
 MadaBudget est une application web légère pour suivre les revenus et dépenses en ariary et définir des limites mensuelles par catégorie. Elle fonctionne localement, sans compte, serveur distant ou bibliothèque externe à l'exécution.
 
-## Nouveautés V1.3
+## Nouveautés V1.4
+- **Tendances sur six mois** : évolution chronologique des dépenses, revenus et soldes, y compris les mois sans transaction.
+- **Indicateurs de période** : dépenses moyennes mensuelles, taux d’épargne cumulé et variation des dépenses entre le premier et le dernier mois.
+- **Période dynamique** : le mois de fin suit le mois choisi dans l’analyse mensuelle.
+
+## Fonctionnalités V1.3 conservées
 - **Sauvegarde JSON complète** : exporte les transactions et les plafonds mensuels dans un seul fichier.
 - **Restauration JSON** : contrôle le format, les champs et les identifiants avant de proposer le remplacement des données actuelles.
 - **Import CSV** : importe les transactions issues de l'export MadaBudget, sans supprimer l'historique existant.
@@ -13,7 +18,7 @@ MadaBudget est une application web légère pour suivre les revenus et dépenses
 ## Fonctionnalités conservées
 - Revenus, dépenses, catégories, solde global et filtre par type.
 - Plafonds mensuels par catégorie, suivi du reste disponible et des dépassements.
-- Synthèse mensuelle et comparaison avec le mois précédent.
+- Synthèse mensuelle, comparaison avec le mois précédent et tendances sur six mois.
 - Répartition des dépenses par catégorie.
 - Export CSV des transactions.
 - Stockage local dans le navigateur.
@@ -59,7 +64,7 @@ Le JSON comprend `schemaVersion`, `exportedAt`, `transactions` et `budgets`. Il 
 Le format attendu utilise les colonnes `date`, `description`, `type`, `categorie`, `montant_Ar`. Le type doit être `income` ou `expense`, la date au format `AAAA-MM-JJ` et le montant un entier strictement positif.
 
 ## Tests
-Les tests automatisés couvrent les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués et l'import CSV avec champs entre guillemets.
+Les tests automatisés couvrent les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets et les calculs multi-mois (mois vides, taux d’épargne, variation et paramètres invalides).
 
 ```bash
 npm test
@@ -85,7 +90,8 @@ madabudget/
 ├── CHANGELOG.md
 ├── LICENSE
 ├── src/{app.js,domain.js,styles.css}
-└──  tests/domain.test.js
+├── tests/domain.test.js
+└── docs/{guide-v1.1.pdf,guide-v1.2.pdf,guide-v1.3.pdf,guide-v1.4.pdf,DECISIONS.md}
 ```
 
 ## Architecture et limites
@@ -96,5 +102,24 @@ madabudget/
 - L'import CSV est conçu pour le format exporté par MadaBudget ; ce n'est pas un importeur universel de tableurs.
 - La restauration remplace les deux collections après validation et confirmation.
 
+## Publier la version sur GitHub
+Dans le dépôt existant :
+
+```bash
+git status
+git add .
+git commit -m "feat: add CSV import and JSON backup"
+git push
+```
+
+Ne committe jamais tes fichiers de sauvegarde JSON ou CSV personnels. Vérifie le contenu de `git status` avant chaque publication.
+
 ## Licence
 MIT — voir `LICENSE`.
+
+## Feuille de route
+- V1.4 : tendances multi-mois et indicateurs d’évolution (livrée).
+- V2.0 : PWA installable avec cache hors ligne et stratégie de mise à jour.
+- Plus tard : synchronisation facultative après conception de la sécurité et du modèle de confidentialité.
+
+MadaBudget est le premier produit de MadaKit. Les versions successives privilégient la sobriété, la continuité des données, les tests et la documentation.

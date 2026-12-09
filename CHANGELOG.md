@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 1.4.0 — 2026-12-03
+- Ajout d’une analyse glissante sur six mois, synchronisée avec le mois de référence choisi.
+- Ajout des revenus, dépenses et soldes par mois, y compris les mois sans opération.
+- Ajout des dépenses moyennes mensuelles, du taux d’épargne cumulé et de la variation des dépenses.
+- Ajout de tests couvrant les périodes vides, les variations et les entrées invalides.
+
 ## 1.3.0 — 2026-12-03
 - Ajout d'une sauvegarde JSON complète (transactions et plafonds).
 - Ajout d'une restauration JSON avec validation avant remplacement et confirmation.

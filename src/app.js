@@ -1,4 +1,4 @@
-import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV } from "./domain.js";
+import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod } from "./domain.js";
 
 const TRANSACTION_KEY = "madabudget.transactions.v1";
 const BUDGET_KEY = "madabudget.budgets.v1";
@@ -137,7 +137,34 @@ function renderAnalysis() {
  if(!categories.length){list.append(el("li","empty","Aucune dépense pour ce mois."));return;}
  const max=categories[0].amount; for(const item of categories){const li=el("li","category-row"),top=el("div","category-row-top"); top.append(el("strong","budget-category",item.category),el("span","category-amount",formatMoney(item.amount))); const track=el("div","category-track"),fill=el("div","category-fill"); fill.style.width=`${max?item.amount/max*100:0}%`;track.append(fill);li.append(top,track);list.append(li);}
 }
-function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); }
+function renderPeriodAnalysis() {
+  const period = summarizePeriod(analysisMonthInput.value || localMonthString(), transactions, 6);
+  document.querySelector("#period-average").textContent = formatMoney(period.averageMonthlyExpenses);
+  document.querySelector("#period-savings-rate").textContent = period.savingsRate === null ? "—" : `${period.savingsRate} %`;
+  const trend = document.querySelector("#period-trend");
+  if (period.expenseChange === null) trend.textContent = "Évolution non calculable : aucune dépense au début de la période.";
+  else if (period.expenseChange === 0) trend.textContent = "Dépenses identiques entre le premier et le dernier mois de la période.";
+  else trend.textContent = `Dépenses ${period.expenseChange > 0 ? "en hausse" : "en baisse"} de ${Math.abs(period.expenseChange)} % entre ${period.months[0].month} et ${period.months.at(-1).month}.`;
+  const list = document.querySelector("#period-chart");
+  list.replaceChildren();
+  const max = Math.max(1, ...period.months.map(item => item.expenses));
+  for (const item of period.months) {
+    const li = el("li", "period-row");
+    const top = el("div", "category-row-top");
+    top.append(el("strong", "budget-category", item.month), el("span", "category-amount", formatMoney(item.expenses)));
+    const track = el("div", "category-track"), fill = el("div", "category-fill");
+    fill.style.width = `${item.expenses / max * 100}%`;
+    fill.setAttribute("role", "presentation");
+    track.append(fill);
+    li.append(top, track, el("small", "period-meta", `Revenus : ${formatMoney(item.income)} · Solde : ${formatMoney(item.balance)}`));
+    list.append(li);
+  }
+  document.querySelector("#period-total-income").textContent = formatMoney(period.income);
+  document.querySelector("#period-total-expenses").textContent = formatMoney(period.expenses);
+  document.querySelector("#period-total-balance").textContent = formatMoney(period.balance);
+}
+
+function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); }
 
 transactionForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -188,7 +215,7 @@ budgetForm.addEventListener("submit", event => {
 });
 
 budgetMonthInput.addEventListener("change", renderBudgets);
-analysisMonthInput.addEventListener("change", renderAnalysis);
+analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); });
 filter.addEventListener("change", renderTransactions);
 
 document.querySelector("#export").addEventListener("click", () => {

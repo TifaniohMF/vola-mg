@@ -52,3 +52,26 @@ test("refuse les lignes CSV invalides et les guillemets non fermés", () => {
   assert.throws(()=>parseCSV('date;description;type;categorie;montant_Ar\n2026-12-01;Riz;expense;Alimentation;0'),/Ligne 2/);
   assert.throws(()=>parseCSV('date;description;type;categorie;montant_Ar\n2026-12-01;"Riz;expense;Alimentation;10'),/guillemet/);
 });
+
+
+import { summarizePeriod } from "../src/domain.js";
+test("construit une série chronologique de six mois avec les mois vides", () => {
+  const data = [tx({id:"old",date:"2026-08-04",amount:10000}), tx({id:"new",date:"2026-12-02",amount:20000}), tx({id:"income",date:"2026-12-03",type:"income",amount:50000})];
+  const result = summarizePeriod("2026-12", data);
+  assert.deepEqual(result.months.map(item => item.month), ["2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"]);
+  assert.equal(result.expenses, 30000);
+  assert.equal(result.income, 50000);
+  assert.equal(result.averageMonthlyExpenses, 5000);
+  assert.equal(result.savingsRate, 40);
+  assert.equal(result.expenseChange, null);
+});
+test("calcule une baisse des dépenses et gère une période sans revenu", () => {
+  const data = [tx({id:"a",date:"2026-07-02",amount:10000}),tx({id:"b",date:"2026-12-02",amount:5000})];
+  const result = summarizePeriod("2026-12", data);
+  assert.equal(result.expenseChange, -50);
+  assert.equal(result.savingsRate, null);
+});
+test("refuse une période ou un mois de référence invalide", () => {
+  assert.throws(() => summarizePeriod("2026-13", []), /mois/);
+  assert.throws(() => summarizePeriod("2026-12", [], 25), /entre 1 et 24/);
+});

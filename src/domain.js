@@ -114,3 +114,33 @@ export function parseCSV(text) {
     return item;
   });
 }
+
+// Série chronologique mensuelle, du plus ancien au mois de référence inclus.
+export function summarizePeriod(endMonth, transactions, count = 6) {
+  if (typeof endMonth !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(endMonth)) {
+    throw new Error("Le mois de référence est invalide.");
+  }
+  if (!Number.isInteger(count) || count < 1 || count > 24) {
+    throw new Error("La période doit contenir entre 1 et 24 mois.");
+  }
+  const [year, month] = endMonth.split("-").map(Number);
+  const endIndex = year * 12 + month - 1;
+  const months = Array.from({ length: count }, (_, index) => {
+    const absolute = endIndex - count + 1 + index;
+    const y = Math.floor(absolute / 12);
+    const m = absolute % 12 + 1;
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    return { month: key, ...summarizeMonth(key, transactions) };
+  });
+  const income = months.reduce((sum, item) => sum + item.income, 0);
+  const expenses = months.reduce((sum, item) => sum + item.expenses, 0);
+  const first = months[0].expenses;
+  const last = months.at(-1).expenses;
+  const expenseChange = first === 0 ? (last === 0 ? 0 : null) : Math.round((last - first) / first * 100);
+  return {
+    months, income, expenses, balance: income - expenses,
+    averageMonthlyExpenses: Math.round(expenses / count),
+    savingsRate: income === 0 ? null : Math.round((income - expenses) / income * 100),
+    expenseChange
+  };
+}
