@@ -59,3 +59,7 @@ button:hover{filter:brightness(.94)}.secondary{background:#e8f2e9;color:#14532d}
 
 /* V1.5 : prévision budgétaire prudente */
 .forecast-history{list-style:none;padding:0;margin:8px 0}.forecast-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1ed}.forecast-row:last-child{border-bottom:0}
+
+
+/* V1.6 : alertes et recommandations indicatives par catégorie */
+.category-insights{list-style:none;padding:0;margin:10px 0}.insight-row{padding:14px 0;border-bottom:1px solid #edf1ed}.insight-row:last-child{border-bottom:0}.insight-alert{margin:8px 0 0;color:#9c3021;font-size:.84rem;font-weight:700}.insight-suggestion{margin:7px 0 0;color:#176534;font-size:.84rem}

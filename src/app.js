@@ -1,4 +1,4 @@
-import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod, forecastNextMonth } from "./domain.js";
+import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod, forecastNextMonth, analyzeCategoryTrends } from "./domain.js";
 
 const TRANSACTION_KEY = "madabudget.transactions.v1";
 const BUDGET_KEY = "madabudget.budgets.v1";
@@ -181,7 +181,37 @@ function renderForecast() {
   }
 }
 
-function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); renderForecast(); }
+function renderCategoryInsights() {
+  const month = analysisMonthInput.value || localMonthString();
+  const results = analyzeCategoryTrends(month, transactions, 6);
+  const list = document.querySelector("#category-insights");
+  const summary = document.querySelector("#insights-summary");
+  list.replaceChildren();
+  if (!results.length) {
+    summary.textContent = "Aucune dépense sur la période sélectionnée.";
+    list.append(el("li", "empty", "Ajoute des dépenses sur plusieurs mois pour obtenir une analyse."));
+    return;
+  }
+  const alerts = results.filter(item => item.unusual);
+  summary.textContent = alerts.length
+    ? `${alerts.length} catégorie(s) présentent une hausse à vérifier. Compare les opérations avant de conclure.`
+    : "Aucune hausse ne dépasse les seuils de vigilance définis. Cela ne garantit pas l'absence d'erreur.";
+  for (const item of results) {
+    const li = el("li", "insight-row");
+    const top = el("div", "category-row-top");
+    top.append(el("strong", "budget-category", item.category), el("span", "category-amount", formatMoney(item.current)));
+    const detail = item.baseline === 0
+      ? "Pas de référence antérieure suffisante pour calculer une variation."
+      : `Médiane antérieure : ${formatMoney(item.baseline)} · ${item.changePercent > 0 ? "+" : ""}${item.changePercent} %`;
+    li.append(top, el("small", "period-meta", detail));
+    if (item.unusual) li.append(el("p", "insight-alert", `Hausse à vérifier : +${formatMoney(item.difference)} par rapport à la médiane.`));
+    if (item.suggestedLimit !== null) li.append(el("p", "insight-suggestion", `Plafond indicatif : ${formatMoney(item.suggestedLimit)} (moyenne de la période + 10 %).`));
+    else li.append(el("p", "period-meta", "Historique trop court pour proposer un plafond fiable : au moins deux mois actifs sont nécessaires."));
+    list.append(li);
+  }
+}
+
+function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); }
 
 transactionForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -232,7 +262,7 @@ budgetForm.addEventListener("submit", event => {
 });
 
 budgetMonthInput.addEventListener("change", renderBudgets);
-analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); renderForecast(); });
+analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); });
 filter.addEventListener("change", renderTransactions);
 
 document.querySelector("#export").addEventListener("click", () => {

@@ -104,3 +104,33 @@ test("gère une série constante et refuse les paramètres invalides", () => {
   assert.throws(() => forecastNextMonth("2026-13", []), /mois/);
   assert.throws(() => forecastNextMonth("2026-12", [], 1), /entre 2 et 12/);
 });
+
+
+import { analyzeCategoryTrends } from "../src/domain.js";
+test("repère une hausse inhabituelle d'une catégorie par rapport à la médiane antérieure", () => {
+  const data = [10000, 10000, 12000, 10000, 10000].map((amount, index) => tx({id:`base-${index}`, date:`2026-${String(index+7).padStart(2,"0")}-02`, amount, category:"Transport"}));
+  data.push(tx({id:"now", date:"2026-12-02", amount:20000, category:"Transport"}));
+  const [result] = analyzeCategoryTrends("2026-12", data);
+  assert.equal(result.baseline, 10000);
+  assert.equal(result.changePercent, 100);
+  assert.equal(result.unusual, true);
+  assert.equal(result.suggestedLimit, 14000);
+});
+test("ne déclenche pas d'alerte sans référence antérieure et trie les catégories", () => {
+  const data = [tx({id:"a",date:"2026-12-01",category:"Zed",amount:9000}), tx({id:"b",date:"2026-12-02",category:"Alpha",amount:4000})];
+  const result = analyzeCategoryTrends("2026-12", data);
+  assert.deepEqual(result.map(item => item.category), ["Zed", "Alpha"]);
+  assert.equal(result[0].baseline, 0);
+  assert.equal(result[0].unusual, false);
+  assert.equal(result[0].suggestedLimit, null);
+});
+test("calcule un plafond indicatif après au moins deux mois actifs", () => {
+  const data = [tx({id:"a",date:"2026-11-01",amount:10000}), tx({id:"b",date:"2026-12-01",amount:20000})];
+  const [result] = analyzeCategoryTrends("2026-12", data);
+  assert.equal(result.activeMonths, 2);
+  assert.equal(result.suggestedLimit, 6000);
+});
+test("refuse une période d'analyse invalide", () => {
+  assert.throws(() => analyzeCategoryTrends("2026-13", []), /mois/);
+  assert.throws(() => analyzeCategoryTrends("2026-12", [], 2), /entre 3 et 24/);
+});

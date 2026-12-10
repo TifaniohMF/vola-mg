@@ -188,3 +188,47 @@ export function forecastNextMonth(endMonth, transactions, windowSize = 3) {
     slopePerMonth: Math.round(slope)
   };
 }
+
+
+// Analyse par catégorie sur plusieurs mois. Les alertes sont heuristiques :
+// hausse d'au moins 50 % ET de 5 000 Ar par rapport à la médiane antérieure.
+export function analyzeCategoryTrends(endMonth, transactions, windowSize = 6) {
+  if (typeof endMonth !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(endMonth)) {
+    throw new Error("Le mois de référence est invalide.");
+  }
+  if (!Number.isInteger(windowSize) || windowSize < 3 || windowSize > 24) {
+    throw new Error("La période doit contenir entre 3 et 24 mois.");
+  }
+  const [year, month] = endMonth.split("-").map(Number);
+  const endIndex = year * 12 + month - 1;
+  const months = Array.from({ length: windowSize }, (_, index) => {
+    const absolute = endIndex - windowSize + 1 + index;
+    const y = Math.floor(absolute / 12), m = absolute % 12 + 1;
+    return `${y}-${String(m).padStart(2, "0")}`;
+  });
+  const categories = [...new Set(transactions
+    .filter(item => item.type === "expense" && months.includes(monthOfDate(item.date)))
+    .map(item => item.category))];
+  const median = values => {
+    const sorted = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  };
+  return categories.map(category => {
+    const monthly = months.map(key => ({
+      month: key,
+      amount: transactions.filter(item => item.type === "expense" && item.category === category && monthOfDate(item.date) === key)
+        .reduce((sum, item) => sum + item.amount, 0)
+    }));
+    const current = monthly.at(-1).amount;
+    const previous = monthly.slice(0, -1).map(item => item.amount);
+    const baseline = median(previous);
+    const difference = current - baseline;
+    const changePercent = baseline === 0 ? null : Math.round(difference / baseline * 100);
+    const unusual = baseline > 0 && difference >= 5000 && current >= baseline * 1.5;
+    const activeMonths = monthly.filter(item => item.amount > 0).length;
+    const average = monthly.reduce((sum, item) => sum + item.amount, 0) / windowSize;
+    const suggestedLimit = activeMonths >= 2 ? Math.ceil((average * 1.1) / 1000) * 1000 : null;
+    return { category, monthly, current, baseline, difference, changePercent, unusual, activeMonths, suggestedLimit };
+  }).sort((a, b) => Number(b.unusual) - Number(a.unusual) || b.current - a.current || a.category.localeCompare(b.category, "fr"));
+}

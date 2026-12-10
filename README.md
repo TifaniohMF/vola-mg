@@ -1,6 +1,6 @@
 # MadaBudget — Projet 01 de MadaKit
 
-**Version 1.5 : prévision budgétaire indicative**
+**Version 1.6 : prévision budgétaire indicative**
 
 MadaBudget est une application web légère pour suivre les revenus et dépenses en ariary et définir des limites mensuelles par catégorie. Elle fonctionne localement, sans compte, serveur distant ou bibliothèque externe à l'exécution.
 
@@ -129,3 +129,10 @@ MIT — voir `LICENSE`.
 - Plus tard : synchronisation facultative après conception de la sécurité et du modèle de confidentialité.
 
 MadaBudget est le premier produit de MadaKit. Les versions successives privilégient la sobriété, la continuité des données, les tests et la documentation.
+
+
+## V1.6 — Analyse des catégories
+La V1.6 compare les dépenses du mois choisi à la médiane des cinq mois précédents. Une alerte heuristique est affichée si le montant du mois courant dépasse cette médiane d'au moins 50 % et d'au moins 5 000 Ar. Un plafond indicatif peut être calculé après au moins deux mois actifs : moyenne mensuelle sur la période de six mois, majorée de 10 % et arrondie au millier supérieur. Ces seuils sont des règles simples, non un diagnostic statistique ni un conseil financier.
+
+### Tests
+Lancer `npm test` avec Node.js 18 ou plus récent. L'application n'ajoute aucune dépendance d'exécution et continue à stocker les données localement dans le navigateur.
