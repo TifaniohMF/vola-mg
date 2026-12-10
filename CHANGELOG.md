@@ -1,13 +1,12 @@
 # Journal des modifications
-## 1.7.0 — 2026-12-03
+## 1.7.0 — 2026-12-10
 - Ajout d'un simulateur de scénarios budgétaires par catégorie.
 - Simulation d'une réduction en pourcentage et d'un revenu supplémentaire hypothétique.
 - Affichage des économies estimées, dépenses/revenus projetés, solde et taux d'épargne simulés.
 - La simulation est non destructive : elle ne modifie ni les transactions, ni les plafonds, ni le stockage local.
 - Tests métier ajoutés pour les calculs, les limites et l'absence de mutation des données.
 
-## 1.6.0 — 2026-12-03
-### Ajouté
+## 1.6.0 — 2026-12-09
 - Analyse des dépenses par catégorie sur six mois.
 - Alertes heuristiques comparant le mois courant à la médiane des cinq mois précédents.
 - Plafond mensuel indicatif après au moins deux mois actifs.
