@@ -1,8 +1,16 @@
 # MadaBudget — Projet 01 de MadaKit
 
-**Version 1.6 : prévision budgétaire indicative**
+**Version 1.7 : simulateur de scénarios budgétaires**
 
 MadaBudget est une application web légère pour suivre les revenus et dépenses en ariary et définir des limites mensuelles par catégorie. Elle fonctionne localement, sans compte, serveur distant ou bibliothèque externe à l'exécution.
+
+## Nouveautés V1.7
+- **Simulateur de scénarios** : choisis une catégorie, une réduction de 0 à 100 % et un revenu supplémentaire hypothétique.
+- **Résultats détaillés** : économie estimée, dépenses et revenus projetés, solde projeté, amélioration du solde et taux d'épargne simulé.
+- **Non destructif** : aucun scénario n'est enregistré et aucune transaction réelle n'est modifiée. Les résultats se recalculent à partir du mois sélectionné.
+
+## Nouveautés V1.6
+- **Analyse des catégories** : comparaison avec la médiane des cinq mois précédents, alertes heuristiques et plafonds indicatifs.
 
 ## Nouveautés V1.5
 - **Prévision du mois suivant** : estimation à partir des trois derniers mois, avec moyenne mobile et tendance linéaire amortie.
@@ -32,7 +40,7 @@ MadaBudget est une application web légère pour suivre les revenus et dépenses
 Aucune installation de framework ou de dépendance JavaScript n'est nécessaire. Python 3 suffit pour lancer l'application.
 
 ```bash
-cd madabudget
+cd madabudget-v1.7
 python3 --version
 python3 -m http.server 8000
 ```
@@ -68,8 +76,17 @@ Le JSON comprend `schemaVersion`, `exportedAt`, `transactions` et `budgets`. Il 
 
 Le format attendu utilise les colonnes `date`, `description`, `type`, `categorie`, `montant_Ar`. Le type doit être `income` ou `expense`, la date au format `AAAA-MM-JJ` et le montant un entier strictement positif.
 
+## Utiliser le simulateur V1.7
+1. Sélectionne le mois dans « Analyse mensuelle ».
+2. Dans le simulateur, choisis la catégorie dont tu envisages de réduire les dépenses.
+3. Indique un pourcentage de réduction entre 0 et 100.
+4. Facultativement, saisis un revenu supplémentaire hypothétique en ariary.
+5. Lis le solde simulé et l'amélioration par rapport à la situation réelle.
+
+Le calcul applique la réduction uniquement aux dépenses de la catégorie choisie durant le mois analysé. Le revenu supplémentaire est ajouté aux revenus du mois. Il s'agit d'un scénario arithmétique, pas d'une prédiction : les montants réels peuvent différer. Aucune donnée n'est sauvegardée par le simulateur.
+
 ## Tests
-Les tests automatisés couvrent les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets, les calculs multi-mois et la prévision (mois vides, tendance haussière, série stable et paramètres invalides).
+Les tests automatisés couvrent le simulateur de scénarios (réduction par catégorie, revenu supplémentaire, validation des bornes et absence de modification des données), les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets, les calculs multi-mois et la prévision (mois vides, tendance haussière, série stable et paramètres invalides).
 
 ```bash
 npm test
@@ -84,6 +101,7 @@ Les tests Node ne simulent pas un navigateur réel. Effectue aussi les vérifica
 4. Exporte un CSV puis réimporte-le : les doublons exacts doivent être ignorés.
 5. Réimporte un CSV contenant une nouvelle transaction : elle doit être ajoutée sans supprimer l'historique.
 6. Recharge la page et vérifie la persistance.
+7. Modifie les paramètres du simulateur : les indicateurs changent, mais les transactions et le stockage restent identiques.
 
 ## Arborescence
 ```text
@@ -96,7 +114,7 @@ madabudget/
 ├── LICENSE
 ├── src/{app.js,domain.js,styles.css}
 ├── tests/domain.test.js
-└── docs/{guide-v1.1.pdf,guide-v1.2.pdf,guide-v1.3.pdf,guide-v1.4.pdf,guide-v1.5.pdf,DECISIONS.md}
+└── docs/{guides PDF V1.1 à V1.7,DECISIONS.md,test-results-v1.7.txt}
 ```
 
 ## Architecture et limites
@@ -107,32 +125,5 @@ madabudget/
 - L'import CSV est conçu pour le format exporté par MadaBudget ; ce n'est pas un importeur universel de tableurs.
 - La restauration remplace les deux collections après validation et confirmation.
 
-## Publier la version sur GitHub
-Dans le dépôt existant :
-
-```bash
-git status
-git add .
-git commit -m "feat: add CSV import and JSON backup"
-git push
-```
-
-Ne committe jamais tes fichiers de sauvegarde JSON ou CSV personnels. Vérifie le contenu de `git status` avant chaque publication.
-
 ## Licence
 MIT — voir `LICENSE`.
-
-## Feuille de route
-- V1.4 : tendances multi-mois et indicateurs d’évolution (livrée).
-- V1.5 : prévision budgétaire indicative à partir des trois derniers mois (livrée).
-- V2.0 : PWA installable avec cache hors ligne et stratégie de mise à jour.
-- Plus tard : synchronisation facultative après conception de la sécurité et du modèle de confidentialité.
-
-MadaBudget est le premier produit de MadaKit. Les versions successives privilégient la sobriété, la continuité des données, les tests et la documentation.
-
-
-## V1.6 — Analyse des catégories
-La V1.6 compare les dépenses du mois choisi à la médiane des cinq mois précédents. Une alerte heuristique est affichée si le montant du mois courant dépasse cette médiane d'au moins 50 % et d'au moins 5 000 Ar. Un plafond indicatif peut être calculé après au moins deux mois actifs : moyenne mensuelle sur la période de six mois, majorée de 10 % et arrondie au millier supérieur. Ces seuils sont des règles simples, non un diagnostic statistique ni un conseil financier.
-
-### Tests
-Lancer `npm test` avec Node.js 18 ou plus récent. L'application n'ajoute aucune dépendance d'exécution et continue à stocker les données localement dans le navigateur.

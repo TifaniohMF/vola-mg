@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
-<div><p class="eyebrow">MadaKit · Projet 01 · Version 1.6</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
+<div><p class="eyebrow">MadaKit · Projet 01 · Version 1.7</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
 <span class="privacy">Données sur cet appareil</span></div></header>
 <main class="wrap">
 <section class="summary" aria-label="Résumé global">
@@ -79,6 +79,25 @@
 <div class="comparison" id="forecast-trend" role="status">Tendance récente.</div>
 <p class="intro" id="forecast-range">Fourchette historique observée.</p>
 <h3>Données utilisées</h3><ul id="forecast-history" class="forecast-history"></ul>
+</section>
+<section class="panel" aria-labelledby="scenario-title">
+<div class="section-heading"><div><p class="eyebrow">Expérimenter sans risque</p><h2 id="scenario-title">Simulateur de scénarios budgétaires</h2></div></div>
+<p class="intro">Teste une réduction des dépenses d'une catégorie et un revenu supplémentaire. La simulation utilise les transactions du mois sélectionné, mais ne modifie jamais ton historique.</p>
+<div class="form-grid">
+<label>Catégorie à réduire<select id="scenario-category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
+<label>Réduction envisagée (%)<input id="scenario-reduction" type="number" min="0" max="100" step="1" value="10"></label>
+</div>
+<label>Revenu supplémentaire hypothétique (Ar)<input id="scenario-income" type="number" min="0" step="1" value="0"></label>
+<div class="summary analysis-summary period-summary">
+<article class="metric"><span>Dépenses de la catégorie</span><strong id="scenario-category-total">0 Ar</strong></article>
+<article class="metric"><span>Économie estimée</span><strong id="scenario-saved">0 Ar</strong></article>
+<article class="metric"><span>Dépenses simulées</span><strong id="scenario-expenses">0 Ar</strong></article>
+<article class="metric"><span>Revenus simulés</span><strong id="scenario-income-total">0 Ar</strong></article>
+<article class="metric"><span>Solde simulé</span><strong id="scenario-balance">0 Ar</strong></article>
+</div>
+<div class="comparison" id="scenario-improvement" role="status">Écart avec la situation actuelle.</div>
+<p class="intro" id="scenario-rate">Taux d'épargne simulé.</p>
+<p class="message" id="scenario-results" role="status">Simulation indicative : aucune donnée ne sera modifiée.</p>
 </section>
 <section class="panel" aria-labelledby="category-insights-title">
 <div class="section-heading"><div><p class="eyebrow">Analyse par catégorie</p><h2 id="category-insights-title">Variations et alertes</h2></div></div>

@@ -1,4 +1,4 @@
-import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod, forecastNextMonth, analyzeCategoryTrends } from "./domain.js";
+import { isValidTransaction, isValidBudget, calculateBudgetStatus, summarizeMonth, summarizeExpensesByCategory, compareMonths, validateBackup, parseCSV, summarizePeriod, forecastNextMonth, analyzeCategoryTrends, simulateMonthlyScenario } from "./domain.js";
 
 const TRANSACTION_KEY = "madabudget.transactions.v1";
 const BUDGET_KEY = "madabudget.budgets.v1";
@@ -211,7 +211,34 @@ function renderCategoryInsights() {
   }
 }
 
-function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); }
+function renderScenario() {
+  const month = analysisMonthInput.value || localMonthString();
+  const category = document.querySelector("#scenario-category").value;
+  const reduction = Number(document.querySelector("#scenario-reduction").value);
+  const extraIncome = Number(document.querySelector("#scenario-income").value || 0);
+  const output = document.querySelector("#scenario-results");
+  try {
+    const result = simulateMonthlyScenario(month, transactions, category, reduction, extraIncome);
+    document.querySelector("#scenario-category-total").textContent = formatMoney(result.categoryExpenses);
+    document.querySelector("#scenario-saved").textContent = formatMoney(result.estimatedSavings);
+    document.querySelector("#scenario-expenses").textContent = formatMoney(result.projectedExpenses);
+    document.querySelector("#scenario-income-total").textContent = formatMoney(result.projectedIncome);
+    document.querySelector("#scenario-balance").textContent = formatMoney(result.projectedBalance);
+    document.querySelector("#scenario-improvement").textContent = `${result.balanceImprovement >= 0 ? "+" : "−"}${formatMoney(Math.abs(result.balanceImprovement))} par rapport à la situation actuelle`;
+    document.querySelector("#scenario-rate").textContent = result.projectedSavingsRate === null ? "Non calculable sans revenu" : `Taux d'épargne simulé : ${result.projectedSavingsRate} %`;
+    output.textContent = "Simulation indicative uniquement : aucune transaction ni donnée enregistrée n'a été modifiée.";
+  } catch (error) { output.textContent = error.message; }
+}
+function refreshScenarioCategories() {
+  const select = document.querySelector("#scenario-category");
+  const current = select.value;
+  const categories = [...new Set(transactions.filter(t => t.type === "expense").map(t => t.category))].sort((a,b) => a.localeCompare(b, "fr"));
+  const defaults = ["Alimentation", "Transport", "Logement", "Études", "Santé", "Communication", "Loisirs", "Travail", "Autre"];
+  select.replaceChildren(...[...new Set([...categories, ...defaults])].map(category => { const option = document.createElement("option"); option.value = category; option.textContent = category; return option; }));
+  if ([...select.options].some(option => option.value === current)) select.value = current;
+}
+
+function render() { renderSummary(); renderTransactions(); renderBudgets(); renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); refreshScenarioCategories(); renderScenario(); }
 
 transactionForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -262,7 +289,8 @@ budgetForm.addEventListener("submit", event => {
 });
 
 budgetMonthInput.addEventListener("change", renderBudgets);
-analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); });
+analysisMonthInput.addEventListener("change", () => { renderAnalysis(); renderPeriodAnalysis(); renderForecast(); renderCategoryInsights(); renderScenario(); });
+for (const selector of ["#scenario-category", "#scenario-reduction", "#scenario-income"]) document.querySelector(selector).addEventListener("input", renderScenario);
 filter.addEventListener("change", renderTransactions);
 
 document.querySelector("#export").addEventListener("click", () => {

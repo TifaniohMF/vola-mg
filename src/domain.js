@@ -232,3 +232,38 @@ export function analyzeCategoryTrends(endMonth, transactions, windowSize = 6) {
     return { category, monthly, current, baseline, difference, changePercent, unusual, activeMonths, suggestedLimit };
   }).sort((a, b) => Number(b.unusual) - Number(a.unusual) || b.current - a.current || a.category.localeCompare(b.category, "fr"));
 }
+
+
+// Simule un scénario mensuel sans modifier les transactions enregistrées.
+// La réduction ne s'applique qu'aux dépenses de la catégorie choisie.
+export function simulateMonthlyScenario(month, transactions, category, reductionPercent = 0, extraIncome = 0) {
+  if (typeof month !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    throw new Error("Le mois de simulation est invalide.");
+  }
+  if (typeof category !== "string" || !category.trim()) {
+    throw new Error("Choisis une catégorie de dépenses.");
+  }
+  if (!Number.isFinite(reductionPercent) || reductionPercent < 0 || reductionPercent > 100) {
+    throw new Error("La réduction doit être comprise entre 0 et 100 %.");
+  }
+  if (!Number.isSafeInteger(extraIncome) || extraIncome < 0) {
+    throw new Error("Le revenu supplémentaire doit être un entier positif ou nul.");
+  }
+  const baseline = summarizeMonth(month, transactions);
+  const categoryExpenses = transactions
+    .filter(item => item.type === "expense" && item.category === category && monthOfDate(item.date) === month)
+    .reduce((sum, item) => sum + item.amount, 0);
+  const estimatedSavings = Math.round(categoryExpenses * reductionPercent / 100);
+  const projectedExpenses = Math.max(0, baseline.expenses - estimatedSavings);
+  const projectedIncome = baseline.income + extraIncome;
+  const projectedBalance = projectedIncome - projectedExpenses;
+  const baselineSavingsRate = baseline.income === 0 ? null : Math.round((baseline.income - baseline.expenses) / baseline.income * 100);
+  const projectedSavingsRate = projectedIncome === 0 ? null : Math.round(projectedBalance / projectedIncome * 100);
+  return {
+    month, category, reductionPercent, extraIncome, baseline, categoryExpenses,
+    estimatedSavings, projectedExpenses, projectedIncome,
+    baselineBalance: baseline.balance, projectedBalance,
+    balanceImprovement: projectedBalance - baseline.balance,
+    baselineSavingsRate, projectedSavingsRate
+  };
+}

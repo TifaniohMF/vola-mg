@@ -134,3 +134,35 @@ test("refuse une période d'analyse invalide", () => {
   assert.throws(() => analyzeCategoryTrends("2026-13", []), /mois/);
   assert.throws(() => analyzeCategoryTrends("2026-12", [], 2), /entre 3 et 24/);
 });
+
+
+import { simulateMonthlyScenario } from "../src/domain.js";
+test("simule une réduction par catégorie sans toucher aux données sources", () => {
+  const data = [
+    tx({id:"food",date:"2026-12-02",category:"Alimentation",amount:20000}),
+    tx({id:"transport",date:"2026-12-03",category:"Transport",amount:10000}),
+    tx({id:"salary",date:"2026-12-04",type:"income",amount:100000})
+  ];
+  const before = structuredClone(data);
+  const result = simulateMonthlyScenario("2026-12", data, "Alimentation", 25, 5000);
+  assert.equal(result.categoryExpenses, 20000);
+  assert.equal(result.estimatedSavings, 5000);
+  assert.equal(result.projectedExpenses, 25000);
+  assert.equal(result.projectedIncome, 105000);
+  assert.equal(result.baselineBalance, 70000);
+  assert.equal(result.projectedBalance, 80000);
+  assert.equal(result.balanceImprovement, 10000);
+  assert.deepEqual(data, before);
+});
+test("simule zéro réduction et gère un mois sans revenu", () => {
+  const result = simulateMonthlyScenario("2026-12", [tx({date:"2026-12-01",amount:8000})], "Transport", 0, 0);
+  assert.equal(result.estimatedSavings, 0);
+  assert.equal(result.projectedSavingsRate, null);
+  assert.equal(result.projectedBalance, -8000);
+});
+test("refuse les paramètres de simulation hors limites", () => {
+  assert.throws(() => simulateMonthlyScenario("2026-13", [], "Transport", 10, 0), /mois/);
+  assert.throws(() => simulateMonthlyScenario("2026-12", [], "", 10, 0), /catégorie/);
+  assert.throws(() => simulateMonthlyScenario("2026-12", [], "Transport", 101, 0), /entre 0 et 100/);
+  assert.throws(() => simulateMonthlyScenario("2026-12", [], "Transport", 10, -1), /entier positif/);
+});
