@@ -239,7 +239,7 @@ Conditions :
 ---
 
 ## Architecture du projet
-
+```text
 madabudget/
 │
 ├── index.html
@@ -257,25 +257,20 @@ madabudget/
 │   ├── domain.js
 │   └── styles.css
 │
-├── tests/
-│   └── domain.test.js
-│
-└── docs/
-    ├── DECISIONS.md
-    ├── guides/
-    └── test-results.txt
-
+└── tests/
+     └── domain.test.js
+```
 # Organisation technique
 
-| Fichier| Responsabilité |
-| "index.html"| Structure principale de l'application |
-| "src/app.js"| Interface, événements et gestion des données |
-| "src/domain.js"| Logique métier et calculs financiers |
-| "src/styles.css"| Mise en forme et interface responsive |
-| "manifest.webmanifest"| Configuration de l'application installable |
-| "package.json"| Configuration des scripts de tests |
-| "tests/domain.test.js"| Tests automatisés des règles métier |
-| "docs/"| Documentation et décisions techniques |
+| Fichier | Responsabilité |
+| --- | --- |
+| "index.html" | Structure principale de l'application |
+| "src/app.js" | Interface, événements et gestion des données |
+| "src/domain.js" | Logique métier et calculs financiers |
+| "src/styles.css" | Mise en forme et interface responsive |
+| "manifest.webmanifest" | Configuration de l'application installable |
+| "package.json" | Configuration des scripts de tests |
+| "tests/domain.test.js" | Tests automatisés des règles métier |
 
 L'architecture sépare les règles métier de l'interface afin de faciliter les tests, la maintenance et les évolutions futures.
 
@@ -337,14 +332,15 @@ Recommandation : conserve régulièrement des sauvegardes dans un emplacement pr
 
 ## Compatibilité
 
-Environnement| Compatibilité
-Ubuntu / Linux| Oui
-Windows| Oui
-Android| Oui, via navigateur
-Termux| Oui, avec Python
-Firefox| Oui
-Chromium / Chrome| Oui
-Fonctionnement hors connexion| Après chargement initial et mise en cache, si le service worker est correctement configuré
+| Environnement | Compatibilité |
+| --- | --- |
+| Ubuntu / Linux | Oui |
+| Windows | Oui |
+| Android | Oui, via navigateur |
+| Termux | Oui, avec Python |
+| Firefox | Oui |
+| Chromium / Chrome | Oui |
+| Fonctionnement hors connexion | Après chargement initial et mise en cache, si le service worker est correctement configuré |
 
 L'installation PWA et le service worker nécessitent un contexte sécurisé : HTTPS en production ou "localhost" en développement.
 
@@ -364,11 +360,11 @@ Pour contribuer :
 
 ---
 
-Licence
+# Licence
 
 Ce projet est distribué sous licence MIT.
+Consulte le fichier [LICENSE](LICENSE) pour plus d'informations.
 
-Consulte le fichier ""LICENSE"" (LICENSE) pour plus d'informations.
 
 ---
 
