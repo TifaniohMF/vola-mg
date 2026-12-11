@@ -1,4 +1,12 @@
 # MadaBudget
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Web-blue?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/PWA-Ready-success?style=for-the-badge" alt="PWA">
+  <img src="https://img.shields.io/badge/Storage-Local-orange?style=for-the-badge" alt="Local Storage">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License">
+</p>
+
+---
 
 MadaBudget est une application web légère de gestion des finances personnelles, conçue pour suivre les revenus et les dépenses en ariary (Ar), organiser des plafonds par catégorie et mieux comprendre ses habitudes budgétaires.
 
