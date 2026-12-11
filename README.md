@@ -2,8 +2,8 @@
 
 <p align="center">
   <img src="assets/madabudget-cover.png" alt="MadaBudget — Personal Finance Management" width="100%">
-</p><h3 align="center">Manage your money. Understand your habits. Plan your future.</h3><p align="center">
-  **Une application de gestion budgétaire personnelle conçue pour rendre le suivi financier simple, accessible et intelligent.**
+</p><h3 align="center">Gérez votre argent. Comprenez vos vêtements. Planifiez votre avenir.</h3><p align="center">
+  <strong>Une application de gestion budgétaire personnelle conçue pour rendre le suivi financier simple, accessible et intelligent.</strong>
 </p><p align="center">
   <img src="https://img.shields.io/badge/Platform-Web-blue?style=for-the-badge" alt="Platform">
   <img src="https://img.shields.io/badge/PWA-Ready-success?style=for-the-badge" alt="PWA">
