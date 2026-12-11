@@ -1,129 +1,379 @@
-# MadaBudget — Projet 01 de MadaKit
+# MadaBudget
 
-**Version 1.7 : simulateur de scénarios budgétaires**
+<p align="center">
+  <img src="assets/madabudget-cover.png" alt="MadaBudget — Personal Finance Management" width="100%">
+</p><h3 align="center">Manage your money. Understand your habits. Plan your future.</h3><p align="center">
+  **Une application de gestion budgétaire personnelle conçue pour rendre le suivi financier simple, accessible et intelligent.**
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Platform-Web-blue?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/PWA-Ready-success?style=for-the-badge" alt="PWA">
+  <img src="https://img.shields.io/badge/Storage-Local-orange?style=for-the-badge" alt="Local Storage">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License">
+</p>---
 
-MadaBudget est une application web légère pour suivre les revenus et dépenses en ariary et définir des limites mensuelles par catégorie. Elle fonctionne localement, sans compte, serveur distant ou bibliothèque externe à l'exécution.
+## Présentation
 
-## Nouveautés V1.7
-- **Simulateur de scénarios** : choisis une catégorie, une réduction de 0 à 100 % et un revenu supplémentaire hypothétique.
-- **Résultats détaillés** : économie estimée, dépenses et revenus projetés, solde projeté, amélioration du solde et taux d'épargne simulé.
-- **Non destructif** : aucun scénario n'est enregistré et aucune transaction réelle n'est modifiée. Les résultats se recalculent à partir du mois sélectionné.
+MadaBudget est une application web légère de gestion des finances personnelles, développée dans le cadre du projet MadaKit.
 
-## Nouveautés V1.6
-- **Analyse des catégories** : comparaison avec la médiane des cinq mois précédents, alertes heuristiques et plafonds indicatifs.
+Elle permet de suivre les revenus et les dépenses en ariary (Ar), de définir des limites budgétaires, d'analyser ses habitudes financières et de simuler différents scénarios pour mieux anticiper ses décisions.
 
-## Nouveautés V1.5
-- **Prévision du mois suivant** : estimation à partir des trois derniers mois, avec moyenne mobile et tendance linéaire amortie.
-- **Transparence** : affichage des trois valeurs historiques, de la moyenne, de la direction de tendance et de l’étendue observée.
-- **Prudence** : estimation indicative, sensible à l’historique disponible et non garantie.
+L'objectif est de proposer un outil pratique, accessible et autonome, sans dépendre d'un compte utilisateur, d'un serveur distant ou de services financiers externes.
 
-## Fonctionnalités V1.4 conservées
-- **Tendances sur six mois** : évolution chronologique des dépenses, revenus et soldes, y compris les mois sans transaction.
-- **Indicateurs de période** : dépenses moyennes mensuelles, taux d’épargne cumulé et variation des dépenses entre le premier et le dernier mois.
-- **Période dynamique** : le mois de fin suit le mois choisi dans l’analyse mensuelle.
+## Objectifs du projet
 
-## Fonctionnalités V1.3 conservées
-- **Sauvegarde JSON complète** : exporte les transactions et les plafonds mensuels dans un seul fichier.
-- **Restauration JSON** : contrôle le format, les champs et les identifiants avant de proposer le remplacement des données actuelles.
-- **Import CSV** : importe les transactions issues de l'export MadaBudget, sans supprimer l'historique existant.
-- **Détection des doublons** : ignore les transactions CSV strictement identiques (date, description, type, catégorie et montant).
+- Simplifier la gestion quotidienne des finances personnelles.
+- Faciliter le suivi des revenus et des dépenses.
+- Aider à identifier les habitudes de consommation.
+- Fournir des indicateurs pour mieux comprendre sa situation financière.
+- Permettre d'explorer des scénarios budgétaires sans modifier les données réelles.
+- Garantir une utilisation légère et accessible, même sur des appareils modestes.
 
-## Fonctionnalités conservées
-- Revenus, dépenses, catégories, solde global et filtre par type.
-- Plafonds mensuels par catégorie, suivi du reste disponible et des dépassements.
-- Synthèse mensuelle, comparaison avec le mois précédent et tendances sur six mois.
+---
+
+## Fonctionnalités
+
+1. Gestion financière
+
+- Enregistrement des revenus et des dépenses.
+- Gestion des catégories de transactions.
+- Calcul automatique du solde disponible.
+- Définition de plafonds mensuels par catégorie.
+- Suivi des montants consommés et des budgets restants.
+- Détection des dépassements de plafonds.
+- Filtrage des transactions par type.
+
+2. Analyse et visualisation
+
+- Synthèse financière mensuelle.
+- Comparaison avec le mois précédent.
+- Analyse des revenus, dépenses et soldes.
+- Visualisation des tendances financières sur six mois.
 - Répartition des dépenses par catégorie.
-- Export CSV des transactions.
-- Stockage local dans le navigateur.
+- Calcul des dépenses moyennes mensuelles.
+- Estimation du taux d'épargne cumulé.
+- Analyse de l'évolution des dépenses.
 
-## Installation sur Ubuntu (ordinateur de 4 Go RAM)
-Aucune installation de framework ou de dépendance JavaScript n'est nécessaire. Python 3 suffit pour lancer l'application.
+3. Prévisions budgétaires
 
+MadaBudget intègre des outils d'analyse permettant d'explorer les tendances financières à partir des données historiques.
+
+- Estimation indicative des dépenses du mois suivant.
+- Utilisation d'une moyenne mobile.
+- Analyse de tendance linéaire amortie.
+- Comparaison avec les dépenses historiques.
+- Affichage des valeurs utilisées pour construire les estimations.
+
+Les prévisions sont indicatives et dépendent de la quantité et de la qualité des données disponibles.
+
+4. Analyse intelligente des catégories
+
+- Comparaison des dépenses avec la médiane historique des cinq mois précédents.
+- Détection heuristique des variations inhabituelles.
+- Alertes sur les catégories nécessitant une attention particulière.
+- Identification des catégories dont les dépenses augmentent.
+
+Les alertes constituent des indicateurs d'analyse et ne représentent pas une preuve d'anomalie financière.
+
+5. Simulateur de scénarios budgétaires
+
+Le simulateur permet d'étudier différentes possibilités d'amélioration de son budget.
+
+Paramètres disponibles :
+
+- Sélection d'une catégorie de dépenses.
+- Réduction hypothétique comprise entre 0 et 100 %.
+- Ajout facultatif d'un revenu supplémentaire.
+
+Résultats calculés :
+
+- Économies potentielles.
+- Dépenses projetées.
+- Revenus projetés.
+- Solde prévisionnel du scénario.
+- Amélioration du solde.
+- Taux d'épargne simulé.
+
+Principe important : le simulateur est entièrement non destructif. Il ne modifie aucune transaction, aucun plafond et aucune donnée enregistrée. Chaque résultat est recalculé à partir des données réelles du mois sélectionné.
+
+6. Sauvegarde et gestion des données
+
+- Exportation des transactions en CSV.
+- Sauvegarde complète en JSON.
+- Restauration des données précédemment sauvegardées.
+- Validation des fichiers avant restauration.
+- Vérification de l'intégrité des sauvegardes avec SHA-256.
+- Importation de transactions CSV.
+- Détection des doublons exacts.
+- Conservation de l'historique existant lors d'un import CSV.
+- 
+---
+
+## Installation et utilisation
+
+MadaBudget est conçu pour fonctionner sans framework JavaScript ni dépendance externe à l'exécution.
+
+### Prérequis
+
+- Un navigateur moderne : Firefox, Chromium ou Chrome.
+- Python 3 pour lancer un serveur local.
+- Node.js 18 ou supérieur pour exécuter les tests automatisés (facultatif).
+
+Ubuntu / Linux
+
+Clone le dépôt :
 ```bash
-cd madabudget-v1.7
+git clone <URL_DU_DEPOT>
+cd madabudget
+```
+
+Vérifie Python :
+```python3
 python3 --version
+```
+
+Lance le serveur local :
+```python3
 python3 -m http.server 8000
 ```
-Ouvre ensuite `http://localhost:8000` dans Firefox ou Chromium. Arrête le serveur avec `Ctrl+C`.
 
-Node.js 18+ est facultatif et sert uniquement à lancer les tests :
-
-```bash
-node --version
-npm test
-```
-
-## Utiliser l'import et la sauvegarde
-
-### Sauvegarder
-1. Ouvre MadaBudget sur le navigateur où tes données sont enregistrées.
-2. Clique sur **Sauvegarder tout (JSON)**.
-3. Conserve le fichier `madabudget-sauvegarde.json` sur un support sûr (ordinateur, clé USB ou espace personnel).
-
-Le JSON comprend `schemaVersion`, `exportedAt`, `transactions` et `budgets`. Il contient des données personnelles : ne le publie pas sur un dépôt GitHub public.
-
-### Restaurer
-1. Clique sur **Restaurer JSON** et sélectionne une sauvegarde MadaBudget.
-2. L'application vérifie l'ensemble du fichier.
-3. Après confirmation, la restauration remplace transactions et plafonds existants.
-
-**Attention :** fais une sauvegarde des données présentes avant de restaurer. Un fichier invalide est refusé sans remplacement volontaire.
-
-### Importer un CSV
-1. Utilise **Importer CSV** et sélectionne un CSV exporté depuis MadaBudget.
-2. Confirme l'import.
-3. Les transactions existantes sont conservées ; les doublons exacts sont ignorés.
-
-Le format attendu utilise les colonnes `date`, `description`, `type`, `categorie`, `montant_Ar`. Le type doit être `income` ou `expense`, la date au format `AAAA-MM-JJ` et le montant un entier strictement positif.
-
-## Utiliser le simulateur V1.7
-1. Sélectionne le mois dans « Analyse mensuelle ».
-2. Dans le simulateur, choisis la catégorie dont tu envisages de réduire les dépenses.
-3. Indique un pourcentage de réduction entre 0 et 100.
-4. Facultativement, saisis un revenu supplémentaire hypothétique en ariary.
-5. Lis le solde simulé et l'amélioration par rapport à la situation réelle.
-
-Le calcul applique la réduction uniquement aux dépenses de la catégorie choisie durant le mois analysé. Le revenu supplémentaire est ajouté aux revenus du mois. Il s'agit d'un scénario arithmétique, pas d'une prédiction : les montants réels peuvent différer. Aucune donnée n'est sauvegardée par le simulateur.
-
-## Tests
-Les tests automatisés couvrent le simulateur de scénarios (réduction par catégorie, revenu supplémentaire, validation des bornes et absence de modification des données), les règles métier des versions précédentes, la validation de sauvegarde, le refus des identifiants dupliqués, l’import CSV avec champs entre guillemets, les calculs multi-mois et la prévision (mois vides, tendance haussière, série stable et paramètres invalides).
-
-```bash
-npm test
-node --check src/app.js
-node --check src/domain.js
-```
-
-Les tests Node ne simulent pas un navigateur réel. Effectue aussi les vérifications manuelles suivantes :
-1. Ajoute une dépense et un plafond, puis télécharge une sauvegarde JSON.
-2. Modifie ou ajoute une transaction, puis restaure la sauvegarde : l'état précédent doit revenir.
-3. Tente de restaurer un JSON mal formé : l'application doit le refuser.
-4. Exporte un CSV puis réimporte-le : les doublons exacts doivent être ignorés.
-5. Réimporte un CSV contenant une nouvelle transaction : elle doit être ajoutée sans supprimer l'historique.
-6. Recharge la page et vérifie la persistance.
-7. Modifie les paramètres du simulateur : les indicateurs changent, mais les transactions et le stockage restent identiques.
-
-## Arborescence
+Ouvre ensuite :
 ```text
+http://localhost:8000
+```
+Pour arrêter le serveur :
+```text
+Ctrl + C
+```
+Android / Termux
+
+Installe Python :
+```bash
+pkg update
+pkg install python
+```
+Place-toi dans le dossier du projet :
+```bash
+cd ~/madabudget
+```
+Lance le serveur :
+```text
+python -m http.server 8000
+```
+Ouvre ensuite dans le navigateur Android :
+```text
+http://127.0.0.1:8000
+```
+---
+
+## Guide d'utilisation
+
+Gestion du budget
+
+1. Ouvre l'application.
+2. Ajoute tes revenus et tes dépenses.
+3. Sélectionne une catégorie pour chaque opération.
+4. Définis tes plafonds mensuels.
+5. Consulte ton solde et les indicateurs financiers.
+
+Analyse financière
+
+1. Accède à la section d'analyse mensuelle.
+2. Sélectionne le mois à examiner.
+3. Consulte les revenus, dépenses et soldes.
+4. Explore les tendances historiques.
+5. Examine les catégories nécessitant une attention particulière.
+
+Simulation budgétaire
+
+1. Sélectionne le mois à analyser.
+2. Choisis une catégorie de dépenses.
+3. Définis un pourcentage de réduction.
+4. Ajoute éventuellement un revenu supplémentaire hypothétique.
+5. Consulte les résultats de la simulation.
+
+Le scénario ne modifie jamais les données financières réelles.
+
+---
+
+Sauvegarde et restauration
+
+Exporter une sauvegarde
+
+1. Ouvre MadaBudget.
+2. Clique sur Sauvegarder tout (JSON).
+3. Télécharge le fichier de sauvegarde.
+4. Conserve-le dans un emplacement sécurisé.
+
+Le fichier JSON contient notamment :
+
+- "schemaVersion"
+- "exportedAt"
+- "transactions"
+- "budgets"
+
+Restaurer une sauvegarde
+
+1. Clique sur Restaurer JSON.
+2. Sélectionne le fichier.
+3. Vérifie les informations présentées.
+4. Confirme la restauration.
+
+Attention : la restauration remplace les transactions et les plafonds actuellement enregistrés. Effectue toujours une sauvegarde préalable.
+
+Importer un fichier CSV
+
+Le format attendu est :
+
+date,description,type,categorie,montant_Ar
+2026-01-15,Transport,expense,Transport,5000
+2026-01-20,Salaire,income,Travail,350000
+
+Conditions :
+
+- Date au format "AAAA-MM-JJ".
+- Type égal à "income" ou "expense".
+- Montant entier strictement positif.
+- Les transactions existantes sont conservées.
+- Les doublons exacts sont ignorés.
+
+---
+
+## Architecture du projet
+
 madabudget/
+│
 ├── index.html
 ├── manifest.webmanifest
 ├── package.json
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
-├── src/{app.js,domain.js,styles.css}
-├── tests/domain.test.js
-└── docs/{guides PDF V1.1 à V1.7,DECISIONS.md,test-results-v1.7.txt}
+│
+├── assets/
+│   └── madabudget-cover.png
+│
+├── src/
+│   ├── app.js
+│   ├── domain.js
+│   └── styles.css
+│
+├── tests/
+│   └── domain.test.js
+│
+└── docs/
+    ├── DECISIONS.md
+    ├── guides/
+    └── test-results.txt
+
+# Organisation technique
+
+| Fichier| Responsabilité |
+| "index.html"| Structure principale de l'application |
+| "src/app.js"| Interface, événements et gestion des données |
+| "src/domain.js"| Logique métier et calculs financiers |
+| "src/styles.css"| Mise en forme et interface responsive |
+| "manifest.webmanifest"| Configuration de l'application installable |
+| "package.json"| Configuration des scripts de tests |
+| "tests/domain.test.js"| Tests automatisés des règles métier |
+| "docs/"| Documentation et décisions techniques |
+
+L'architecture sépare les règles métier de l'interface afin de faciliter les tests, la maintenance et les évolutions futures.
+
+---
+
+## Tests et qualité
+
+Les tests automatisés permettent de vérifier les principales règles métier et de limiter les régressions.
+
+Exécuter les tests
+```bash
+npm test
 ```
+Vérifier la syntaxe JavaScript
+```bash
+node --check src/app.js
+node --check src/domain.js
+```
+Couverture fonctionnelle
 
-## Architecture et limites
-- `src/domain.js` : règles métier pures et fonctions testables.
-- `src/app.js` : interface, événements, stockage et fichiers importés/exportés.
-- `tests/domain.test.js` : tests Node intégrés.
-- Les données restent dans `localStorage` sur cet appareil et ce navigateur. Il n'y a ni synchronisation, ni chiffrement applicatif, ni compte utilisateur.
-- L'import CSV est conçu pour le format exporté par MadaBudget ; ce n'est pas un importeur universel de tableurs.
-- La restauration remplace les deux collections après validation et confirmation.
+Les tests portent notamment sur :
 
-## Licence
-MIT — voir `LICENSE`.
+- Les calculs de revenus et de dépenses.
+- Les plafonds budgétaires.
+- Les simulations de scénarios.
+- La validation des paramètres.
+- La préservation des données réelles pendant les simulations.
+- Les sauvegardes et restaurations JSON.
+- L'intégrité SHA-256.
+- L'importation CSV.
+- La détection des doublons.
+- Les analyses et calculs multi-mois.
+- Les prévisions financières.
+
+Les tests automatisés doivent être complétés par des essais manuels dans un navigateur réel, notamment sur ordinateur et téléphone.
+
+---
+
+## Confidentialité et sécurité
+
+La confidentialité des données constitue un principe important de MadaBudget.
+
+- Les données financières sont conservées localement dans le "localStorage" du navigateur.
+- Aucun compte utilisateur n'est nécessaire.
+- Aucune synchronisation distante n'est intégrée.
+- L'application ne nécessite aucune API financière externe pour son fonctionnement courant.
+- Les simulations ne modifient pas les données enregistrées.
+
+Limitations importantes
+
+- Les données locales ne sont pas chiffrées par l'application.
+- Les données ne sont pas automatiquement synchronisées entre appareils.
+- Une suppression des données du navigateur peut entraîner leur perte.
+- Une empreinte SHA-256 vérifie l'intégrité d'une sauvegarde, mais ne chiffre pas son contenu.
+
+Recommandation : conserve régulièrement des sauvegardes dans un emplacement privé. Ne publie jamais de fichiers CSV ou JSON contenant tes véritables informations financières sur GitHub.
+
+---
+
+## Compatibilité
+
+Environnement| Compatibilité
+Ubuntu / Linux| Oui
+Windows| Oui
+Android| Oui, via navigateur
+Termux| Oui, avec Python
+Firefox| Oui
+Chromium / Chrome| Oui
+Fonctionnement hors connexion| Après chargement initial et mise en cache, si le service worker est correctement configuré
+
+L'installation PWA et le service worker nécessitent un contexte sécurisé : HTTPS en production ou "localhost" en développement.
+
+---
+
+## Contribution
+
+Les suggestions, signalements de bugs et propositions d'amélioration sont les bienvenus.
+
+Pour contribuer :
+
+1. Fork le dépôt.
+2. Crée une branche dédiée à ta modification.
+3. Effectue tes changements.
+4. Vérifie le fonctionnement et les tests.
+5. Soumets une Pull Request avec une description claire.
+
+---
+
+Licence
+
+Ce projet est distribué sous licence MIT.
+
+Consulte le fichier ""LICENSE"" (LICENSE) pour plus d'informations.
+
+---
+
+<p align="center">
+  MadaBudget — A clearer view of your money.
+</p><p align="center">
+  Part of the <strong>MadaKit</strong> project.
+</p>
