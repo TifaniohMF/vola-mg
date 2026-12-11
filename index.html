@@ -1,123 +1,125 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14532d">
-<meta name="description" content="Suivi privé du budget quotidien et des plafonds mensuels en ariary.">
-<title>MadaBudget — Mon budget, simplement</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="src/styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Suivi privé du budget quotidien et des plafonds mensuels en ariary.">
+  <title>MadaBudget — Mon budget, simplement</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap header-inner">
-<div><p class="eyebrow">MadaKit · Projet 01 · Version 1.7</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
-<span class="privacy">Données sur cet appareil</span></div></header>
-<main class="wrap">
-<section class="summary" aria-label="Résumé global">
-<article class="metric"><span>Solde actuel</span><strong id="balance">0 Ar</strong></article>
-<article class="metric"><span>Revenus enregistrés</span><strong id="income">0 Ar</strong></article>
-<article class="metric"><span>Dépenses enregistrées</span><strong id="expenses">0 Ar</strong></article>
-</section>
-<section class="panel">
-<div class="section-heading"><div><p class="eyebrow">Planification</p><h2>Plafonds mensuels</h2></div></div>
-<p class="intro">Fixe une limite par catégorie pour un mois. MadaBudget compare ensuite tes dépenses réelles à cette limite.</p>
-<form id="budget-form">
-<div class="form-grid">
-<label>Mois concerné<input id="budget-month" name="month" type="month" required></label>
-<label>Catégorie<select id="budget-category" name="category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
-</div>
-<label>Plafond prévu (Ar)<input id="budget-limit" name="limit" type="number" min="1" step="1" required placeholder="Ex. 120000"></label>
-<button type="submit">Enregistrer le plafond</button><p id="budget-message" class="message" role="status"></p>
-</form>
-<div class="budget-results"><h3>Suivi du mois sélectionné</h3><ul id="budget-list" class="budget-list"><li class="empty">Aucun plafond défini pour ce mois.</li></ul></div>
-</section>
-<section class="panel">
-<div class="section-heading"><div><p class="eyebrow">Nouvelle opération</p><h2>Ajouter une transaction</h2></div></div>
-<form id="transaction-form">
-<label>Description<input id="description" name="description" maxlength="80" required placeholder="Ex. Transport, riz, salaire"></label>
-<div class="form-grid">
-<label>Montant (Ar)<input id="amount" name="amount" type="number" min="1" step="1" required placeholder="Ex. 5000"></label>
-<label>Type<select id="type" name="type"><option value="expense">Dépense</option><option value="income">Revenu</option></select></label>
-</div>
-<div class="form-grid">
-<label>Catégorie<select id="category" name="category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
-<label>Date<input id="date" name="date" type="date" required></label>
-</div>
-<button type="submit">Enregistrer</button><p id="form-message" class="message" role="status"></p>
-</form></section>
-<section class="panel" aria-labelledby="analytics-title">
-<div class="section-heading"><div><p class="eyebrow">Comprendre ses habitudes</p><h2 id="analytics-title">Analyse mensuelle</h2></div></div>
-<p class="intro">Synthèse locale des revenus, dépenses et principales catégories.</p>
-<label>Mois à analyser<input id="analysis-month" type="month"></label>
-<div class="summary analysis-summary"><article class="metric"><span>Revenus du mois</span><strong id="month-income">0 Ar</strong></article><article class="metric"><span>Dépenses du mois</span><strong id="month-expenses">0 Ar</strong></article><article class="metric"><span>Solde du mois</span><strong id="month-balance">0 Ar</strong></article></div>
-<div class="comparison" id="month-comparison" role="status">Comparaison avec le mois précédent indisponible.</div>
-<h3>Dépenses par catégorie</h3><ul id="category-analysis" class="category-analysis"><li class="empty">Aucune dépense pour ce mois.</li></ul>
-</section>
-<section class="panel" aria-labelledby="period-title">
-<div class="section-heading"><div><p class="eyebrow">Prendre du recul</p><h2 id="period-title">Tendances sur six mois</h2></div></div>
-<p class="intro">La période se termine au mois choisi dans l'analyse mensuelle. Les mois sans opération apparaissent aussi, afin de ne pas fausser les moyennes.</p>
-<div class="summary analysis-summary period-summary">
-<article class="metric"><span>Dépenses moyennes / mois</span><strong id="period-average">0 Ar</strong></article>
-<article class="metric"><span>Taux d'épargne cumulé</span><strong id="period-savings-rate">—</strong></article>
-</div>
-<div class="comparison" id="period-trend" role="status">Évolution sur six mois.</div>
-<h3>Évolution mensuelle des dépenses</h3>
-<ul id="period-chart" class="period-chart" aria-label="Dépenses mensuelles sur six mois"></ul>
-<h3>Bilan de la période</h3>
-<div class="summary analysis-summary period-summary">
-<article class="metric"><span>Revenus cumulés</span><strong id="period-total-income">0 Ar</strong></article>
-<article class="metric"><span>Dépenses cumulées</span><strong id="period-total-expenses">0 Ar</strong></article>
-<article class="metric"><span>Solde cumulé</span><strong id="period-total-balance">0 Ar</strong></article>
-</div>
-</section>
-<section class="panel" aria-labelledby="forecast-title">
-<div class="section-heading"><div><p class="eyebrow">Anticiper sans surpromettre</p><h2 id="forecast-title">Prévision du mois suivant</h2></div></div>
-<p class="intro">Estimation indicative calculée à partir des trois derniers mois enregistrés : moyenne mobile et tendance linéaire combinées. Ce n'est pas une garantie ni un conseil financier.</p>
-<div class="summary analysis-summary period-summary">
-<article class="metric"><span>Dépenses estimées pour <strong id="forecast-month">—</strong></span><strong id="forecast-estimate">0 Ar</strong></article>
-<article class="metric"><span>Moyenne des trois mois</span><strong id="forecast-average">0 Ar</strong></article>
-</div>
-<div class="comparison" id="forecast-trend" role="status">Tendance récente.</div>
-<p class="intro" id="forecast-range">Fourchette historique observée.</p>
-<h3>Données utilisées</h3><ul id="forecast-history" class="forecast-history"></ul>
-</section>
-<section class="panel" aria-labelledby="scenario-title">
-<div class="section-heading"><div><p class="eyebrow">Expérimenter sans risque</p><h2 id="scenario-title">Simulateur de scénarios budgétaires</h2></div></div>
-<p class="intro">Teste une réduction des dépenses d'une catégorie et un revenu supplémentaire. La simulation utilise les transactions du mois sélectionné, mais ne modifie jamais ton historique.</p>
-<div class="form-grid">
-<label>Catégorie à réduire<select id="scenario-category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
-<label>Réduction envisagée (%)<input id="scenario-reduction" type="number" min="0" max="100" step="1" value="10"></label>
-</div>
-<label>Revenu supplémentaire hypothétique (Ar)<input id="scenario-income" type="number" min="0" step="1" value="0"></label>
-<div class="summary analysis-summary period-summary">
-<article class="metric"><span>Dépenses de la catégorie</span><strong id="scenario-category-total">0 Ar</strong></article>
-<article class="metric"><span>Économie estimée</span><strong id="scenario-saved">0 Ar</strong></article>
-<article class="metric"><span>Dépenses simulées</span><strong id="scenario-expenses">0 Ar</strong></article>
-<article class="metric"><span>Revenus simulés</span><strong id="scenario-income-total">0 Ar</strong></article>
-<article class="metric"><span>Solde simulé</span><strong id="scenario-balance">0 Ar</strong></article>
-</div>
-<div class="comparison" id="scenario-improvement" role="status">Écart avec la situation actuelle.</div>
-<p class="intro" id="scenario-rate">Taux d'épargne simulé.</p>
-<p class="message" id="scenario-results" role="status">Simulation indicative : aucune donnée ne sera modifiée.</p>
-</section>
-<section class="panel" aria-labelledby="category-insights-title">
-<div class="section-heading"><div><p class="eyebrow">Analyse par catégorie</p><h2 id="category-insights-title">Variations et alertes</h2></div></div>
-<p class="intro">Compare le mois choisi à la médiane des cinq mois précédents. Une alerte est un signal à vérifier, pas une preuve de dépense anormale. Les plafonds suggérés sont indicatifs.</p>
-<div class="comparison" id="insights-summary" role="status">Analyse des catégories sur six mois.</div>
-<ul id="category-insights" class="category-insights"><li class="empty">Pas encore assez de données.</li></ul>
-</section>
-<section class="panel">
-<div class="section-heading list-heading"><div><p class="eyebrow">Historique</p><h2>Mes transactions</h2></div><button id="export" class="secondary" type="button">Exporter CSV</button></div>
-<div class="data-tools" aria-label="Import et sauvegarde">
-  <button id="backup-json" class="secondary" type="button">Sauvegarder tout (JSON)</button>
-  <label class="file-control">Restaurer JSON<input id="restore-json" type="file" accept=".json,application/json"></label>
-  <label class="file-control">Importer CSV<input id="import-csv" type="file" accept=".csv,text/csv"></label>
-</div>
-<p class="intro">La sauvegarde JSON inclut transactions et plafonds. La restauration remplace les données actuelles après validation. L'import CSV ajoute les transactions et ignore les doublons exacts.</p>
-<div class="filters"><label for="filter-type">Afficher</label><select id="filter-type"><option value="all">Tout</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div>
-<ul id="transaction-list" class="transaction-list"><li class="empty">Aucune transaction. Ajoute ta première opération.</li></ul>
-<button id="clear" class="danger" type="button">Effacer toutes les données</button>
-</section>
-<p class="footnote">Les données restent dans le navigateur. Exporte régulièrement ton historique CSV. Les plafonds sont des repères personnels, pas des conseils financiers.</p>
-</main>
-<script type="module" src="src/app.js"></script>
-</body></html>
+  <header class="site-header"><div class="wrap header-inner">
+    <div><p class="eyebrow">MadaKit · Projet 01 · Version 1.7</p><h1>MadaBudget</h1><p class="tagline">Ton budget quotidien, même sans connexion.</p></div>
+      <span class="privacy">Données sur cet appareil</span></div></header>
+      <main class="wrap">
+      <section class="summary" aria-label="Résumé global">
+        <article class="metric"><span>Solde actuel</span><strong id="balance">0 Ar</strong></article>
+        <article class="metric"><span>Revenus enregistrés</span><strong id="income">0 Ar</strong></article>
+        <article class="metric"><span>Dépenses enregistrées</span><strong id="expenses">0 Ar</strong></article>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Planification</p><h2>Plafonds mensuels</h2></div></div>
+        <p class="intro">Fixe une limite par catégorie pour un mois. MadaBudget compare ensuite tes dépenses réelles à cette limite.</p>
+          <form id="budget-form">
+          <div class="form-grid">
+            <label>Mois concerné<input id="budget-month" name="month" type="month" required></label>
+            <label>Catégorie<select id="budget-category" name="category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
+          </div>
+            <label>Plafond prévu (Ar)<input id="budget-limit" name="limit" type="number" min="1" step="1" required placeholder="Ex. 120000"></label>
+            <button type="submit">Enregistrer le plafond</button><p id="budget-message" class="message" role="status"></p>
+          </form>
+        <div class="budget-results"><h3>Suivi du mois sélectionné</h3><ul id="budget-list" class="budget-list"><li class="empty">Aucun plafond défini pour ce mois.</li></ul></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Nouvelle opération</p><h2>Ajouter une transaction</h2></div></div>
+          <form id="transaction-form">
+          <label>Description<input id="description" name="description" maxlength="80" required placeholder="Ex. Transport, riz, salaire"></label>
+             <div class="form-grid">
+              <label>Montant (Ar)<input id="amount" name="amount" type="number" min="1" step="1" required placeholder="Ex. 5000"></label>
+               <label>Type<select id="type" name="type"><option value="expense">Dépense</option><option value="income">Revenu</option></select></label>
+            </div>
+            <div class="form-grid">
+              <label>Catégorie<select id="category" name="category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
+              <label>Date<input id="date" name="date" type="date" required></label>
+           </div>
+            <button type="submit">Enregistrer</button><p id="form-message" class="message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="analytics-title">
+        <div class="section-heading"><div><p class="eyebrow">Comprendre ses habitudes</p><h2 id="analytics-title">Analyse mensuelle</h2></div></div>
+          <p class="intro">Synthèse locale des revenus, dépenses et principales catégories.</p>
+          <label>Mois à analyser<input id="analysis-month" type="month"></label>
+          <div class="summary analysis-summary"><article class="metric"><span>Revenus du mois</span><strong id="month-income">0 Ar</strong></article><article class="metric"><span>Dépenses du mois</span><strong id="month-expenses">0 Ar</strong></article><article class="metric"><span>Solde du mois</span><strong id="month-balance">0 Ar</strong></article></div>
+          <div class="comparison" id="month-comparison" role="status">Comparaison avec le mois précédent indisponible.</div>
+          <h3>Dépenses par catégorie</h3><ul id="category-analysis" class="category-analysis"><li class="empty">Aucune dépense pour ce mois.</li></ul>
+      </section>
+      <section class="panel" aria-labelledby="period-title">
+        <div class="section-heading"><div><p class="eyebrow">Prendre du recul</p><h2 id="period-title">Tendances sur six mois</h2></div></div>
+        <p class="intro">La période se termine au mois choisi dans l'analyse mensuelle. Les mois sans opération apparaissent aussi, afin de ne pas fausser les moyennes.</p>
+        <div class="summary analysis-summary period-summary">
+          <article class="metric"><span>Dépenses moyennes / mois</span><strong id="period-average">0 Ar</strong></article>
+          <article class="metric"><span>Taux d'épargne cumulé</span><strong id="period-savings-rate">—</strong></article>
+        </div>
+        <div class="comparison" id="period-trend" role="status">Évolution sur six mois.</div>
+          <h3>Évolution mensuelle des dépenses</h3>
+            <ul id="period-chart" class="period-chart" aria-label="Dépenses mensuelles sur six mois"></ul>
+          <h3>Bilan de la période</h3>
+        <div class="summary analysis-summary period-summary">
+          <article class="metric"><span>Revenus cumulés</span><strong id="period-total-income">0 Ar</strong></article>
+          <article class="metric"><span>Dépenses cumulées</span><strong id="period-total-expenses">0 Ar</strong></article>
+          <article class="metric"><span>Solde cumulé</span><strong id="period-total-balance">0 Ar</strong></article>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="forecast-title">
+        <div class="section-heading"><div><p class="eyebrow">Anticiper sans surpromettre</p><h2 id="forecast-title">Prévision du mois suivant</h2></div></div>
+          <p class="intro">Estimation indicative calculée à partir des trois derniers mois enregistrés : moyenne mobile et tendance linéaire combinées. Ce n'est pas une garantie ni un conseil financier.</p>
+          <div class="summary analysis-summary period-summary">
+          <article class="metric"><span>Dépenses estimées pour <strong id="forecast-month">—</strong></span><strong id="forecast-estimate">0 Ar</strong></article>
+          <article class="metric"><span>Moyenne des trois mois</span><strong id="forecast-average">0 Ar</strong></article>
+        </div>
+      <div class="comparison" id="forecast-trend" role="status">Tendance récente.</div>
+        <p class="intro" id="forecast-range">Fourchette historique observée.</p>
+        <h3>Données utilisées</h3><ul id="forecast-history" class="forecast-history"></ul>
+      </section>
+      <section class="panel" aria-labelledby="scenario-title">
+        <div class="section-heading"><div><p class="eyebrow">Expérimenter sans risque</p><h2 id="scenario-title">Simulateur de scénarios budgétaires</h2></div></div>
+          <p class="intro">Teste une réduction des dépenses d'une catégorie et un revenu supplémentaire. La simulation utilise les transactions du mois sélectionné, mais ne modifie jamais ton historique.</p>
+        <div class="form-grid">
+        <label>Catégorie à réduire<select id="scenario-category"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Études</option><option>Santé</option><option>Communication</option><option>Loisirs</option><option>Travail</option><option>Autre</option></select></label>
+        <label>Réduction envisagée (%)<input id="scenario-reduction" type="number" min="0" max="100" step="1" value="10"></label>
+        </div>
+        <label>Revenu supplémentaire hypothétique (Ar)<input id="scenario-income" type="number" min="0" step="1" value="0"></label>
+        <div class="summary analysis-summary period-summary">
+          <article class="metric"><span>Dépenses de la catégorie</span><strong id="scenario-category-total">0 Ar</strong></article>
+          <article class="metric"><span>Économie estimée</span><strong id="scenario-saved">0 Ar</strong></article>
+          <article class="metric"><span>Dépenses simulées</span><strong id="scenario-expenses">0 Ar</strong></article>
+          <article class="metric"><span>Revenus simulés</span><strong id="scenario-income-total">0 Ar</strong></article>
+          <article class="metric"><span>Solde simulé</span><strong id="scenario-balance">0 Ar</strong></article>
+        </div>
+        <div class="comparison" id="scenario-improvement" role="status">Écart avec la situation actuelle.</div>
+          <p class="intro" id="scenario-rate">Taux d'épargne simulé.</p>
+          <p class="message" id="scenario-results" role="status">Simulation indicative : aucune donnée ne sera modifiée.</p>
+      </section>
+      <section class="panel" aria-labelledby="category-insights-title">
+        <div class="section-heading"><div><p class="eyebrow">Analyse par catégorie</p><h2 id="category-insights-title">Variations et alertes</h2></div></div>
+          <p class="intro">Compare le mois choisi à la médiane des cinq mois précédents. Une alerte est un signal à vérifier, pas une preuve de dépense anormale. Les plafonds suggérés sont indicatifs.</p>
+          <div class="comparison" id="insights-summary" role="status">Analyse des catégories sur six mois.</div>
+           <ul id="category-insights" class="category-insights"><li class="empty">Pas encore assez de données.</li></ul>
+      </section>
+      <section class="panel">
+      <div class="section-heading list-heading"><div><p class="eyebrow">Historique</p><h2>Mes transactions</h2></div><button id="export" class="secondary" type="button">Exporter CSV</button></div>
+      <div class="data-tools" aria-label="Import et sauvegarde">
+        <button id="backup-json" class="secondary" type="button">Sauvegarder tout (JSON)</button>
+        <label class="file-control">Restaurer JSON<input id="restore-json" type="file" accept=".json,application/json"></label>
+        <label class="file-control">Importer CSV<input id="import-csv" type="file" accept=".csv,text/csv"></label>
+      </div>
+        <p class="intro">La sauvegarde JSON inclut transactions et plafonds. La restauration remplace les données actuelles après validation. L'import CSV ajoute les transactions et ignore les doublons exacts.</p>
+        <div class="filters"><label for="filter-type">Afficher</label><select id="filter-type"><option value="all">Tout</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div>
+        <ul id="transaction-list" class="transaction-list"><li class="empty">Aucune transaction. Ajoute ta première opération.</li></ul>
+        <button id="clear" class="danger" type="button">Effacer toutes les données</button>
+      </section>
+      <p class="footnote">Les données restent dans le navigateur. Exporte régulièrement ton historique CSV. Les plafonds sont des repères personnels, pas des conseils financiers.</p>
+      </main>
+    <script type="module" src="src/app.js"></script>
+</body>
+</html>
