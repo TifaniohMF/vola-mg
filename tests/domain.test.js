@@ -166,3 +166,27 @@ test("refuse les paramètres de simulation hors limites", () => {
   assert.throws(() => simulateMonthlyScenario("2026-12", [], "Transport", 101, 0), /entre 0 et 100/);
   assert.throws(() => simulateMonthlyScenario("2026-12", [], "Transport", 10, -1), /entier positif/);
 });
+
+
+import { isValidDate } from "../src/domain.js";
+
+test("rejette les dates calendaires impossibles", () => {
+  assert.equal(isValidDate("2026-02-28"), true);
+  assert.equal(isValidDate("2026-02-29"), false);
+  assert.equal(isValidDate("2026-02-31"), false);
+  assert.equal(isValidDate("2026-13-01"), false);
+});
+
+test("rejette une sauvegarde avec deux plafonds pour le même mois et la même catégorie", () => {
+  const first = budget();
+  const second = { ...budget(), id: "other-id", limit: 75000 };
+  const result = validateBackup({ schemaVersion: 1, transactions: [], budgets: [first, second] });
+  assert.equal(result.valid, false);
+});
+
+test("rejette un CSV dont une ligne n'a pas le bon nombre de colonnes", () => {
+  assert.throws(
+    () => parseCSV("date;description;type;categorie;montant_Ar\n2026-12-01;Riz;expense;Alimentation"),
+    /nombre de colonnes/
+  );
+});
